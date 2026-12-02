@@ -1,0 +1,17 @@
+@host = http://localhost:5101
+
+### Start one instance with the challenge's fixed input (L-0042, Ada)
+POST {{host}}/start
+
+### Same, with the input sent explicitly
+POST {{host}}/start
+Content-Type: application/json
+
+{
+  "letterId": "L-0042",
+  "childName": "Ada",
+  "text": "Dear Santa, I would like a Bicycle, a Chemistry Set and a puppy. Love, Ada"
+}
+
+### Look up an instance (paste the instanceId from a /start response)
+GET {{host}}/status/letter-L-0042-xxxxxx
