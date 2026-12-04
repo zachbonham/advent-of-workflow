@@ -1,0 +1,5 @@
+version: 1
+apps:
+  - appID: assembly-bay-go
+    appDirPath: ./
+    command: ["go", "run", "."]
