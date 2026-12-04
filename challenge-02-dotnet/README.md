@@ -56,7 +56,7 @@ dapr run -f .
 Or, without the multi-app run file:
 
 ```powershell
-dapr run --app-id assembly-bay -- dotnet run
+dapr run --app-id assembly-bay-dotnet -- dotnet run
 ```
 
 The API listens on http://localhost:5102. The .NET and Go versions use different app IDs and ports (5102 and 5202), so both can run at the same time.
@@ -92,12 +92,12 @@ Reported number: **`totalWeightGrams` = 5000** (1200 + 450 + 300 + 2100 + 950; Y
 ## Verify in the Dev Dashboard
 
 1. Run `diagrid-dev-dashboard` and open http://localhost:9090.
-2. Open **Workflows**, filter to app `assembly-bay`, then click the `crate-CR-7-…` instance.
+2. Open **Workflows**, filter to app `assembly-bay-dotnet`, then click the `crate-CR-7-…` instance.
 3. Scroll to **Event History**. After `ExecutionStarted` (`AssemblyBayWorkflow`) there are **six `TaskScheduled` rows for `ManufactureActivity` in a row (event IDs 0–5) before the first `TaskCompleted`**. That is the fan-out. The six `TaskCompleted` rows follow, then `ExecutionCompleted` with the manifest.
 4. Screenshot the part of the Event History with the six `TaskScheduled` rows for the submission.
 
 The same history is available from the CLI:
 
 ```powershell
-dapr workflow history <instanceId> --app-id assembly-bay
+dapr workflow history <instanceId> --app-id assembly-bay-dotnet
 ```
