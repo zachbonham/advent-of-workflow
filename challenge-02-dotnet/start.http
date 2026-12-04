@@ -1,0 +1,16 @@
+@host = http://localhost:5102
+
+### Start one instance with the challenge's fixed input (CR-7, six toys)
+POST {{host}}/start
+
+### Same, with the input sent explicitly
+POST {{host}}/start
+Content-Type: application/json
+
+{
+  "crateId": "CR-7",
+  "toys": ["TRAIN", "DOLL", "KITE", "ROBOT", "YOYO", "DRUM"]
+}
+
+### Look up an instance (paste the instanceId from a /start response)
+GET {{host}}/status/crate-CR-7-xxxxxx

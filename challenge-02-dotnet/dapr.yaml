@@ -1,0 +1,5 @@
+version: 1
+apps:
+  - appID: assembly-bay-dotnet
+    appDirPath: ./
+    command: ["dotnet", "run"]
